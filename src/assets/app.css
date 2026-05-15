@@ -1,67 +1,376 @@
 @import "tailwindcss";
-@plugin "daisyui";
 
-@plugin "daisyui/theme" {
-  name: "light";
-  default: true;
-  prefersdark: false;
-  color-scheme: "light";
-  --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(98% 0 0);
-  --color-base-300: oklch(95% 0 0);
-  --color-base-content: oklch(21% 0.006 285.885);
-  --color-primary: #00A4DE;
-  --color-primary-content: oklch(98% 0 0);
+@source "../**/*.{astro,html,js,ts}";
+
+@theme {
+  --color-primary: #00a4de;
+  --color-primary-content: #ffffff;
   --color-secondary: #484344;
-  --color-secondary-content: oklch(94% 0.028 342.258);
-  --color-accent: #334E88;
-  --color-accent-content: oklch(96% 0.001 286.375);
-  --color-neutral: #260101;
-  --color-neutral-content: oklch(92% 0.004 286.32);
-  --color-info: oklch(45% 0.085 224.283);
-  --color-info-content: oklch(98% 0.002 247.839);
-  --color-success: oklch(64% 0.2 131.684);
-  --color-success-content: oklch(98% 0 0);
-  --color-warning: oklch(90% 0.182 98.111);
-  --color-warning-content: oklch(96% 0.003 264.542);
-  --color-error: oklch(57% 0.245 27.325);
-  --color-error-content: oklch(97% 0 0);
-  --radius-selector: 1rem;
-  --radius-field: 0.5rem;
+  --color-secondary-content: #ffffff;
+  --color-accent: #334e88;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1e293b;
+  --color-neutral-content: #f1f5f9;
+  --color-base-100: #0f172a;
+  --color-base-200: #1e293b;
+  --color-base-300: #334155;
+  --color-base-content: #f8fafc;
+  --color-info: #0ea5e9;
+  --color-info-content: #f8fafc;
+  --color-success: #10b981;
+  --color-success-content: #f8fafc;
+  --color-warning: #f59e0b;
+  --color-warning-content: #1e293b;
+  --color-error: #ef4444;
+  --color-error-content: #f8fafc;
+
   --radius-box: 1rem;
-  --size-selector: 0.3125rem;
-  --size-field: 0.3125rem;
-  --border: 2px;
-  --depth: 1;
-  --noise: 1;
+  --radius-field: 0.5rem;
+  --radius-selector: 1rem;
+
+  --font-family-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-family-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --blur-xs: 2px;
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-field border border-transparent px-4 py-2 text-sm font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-50;
+    min-height: 2.5rem;
+  }
+
+  .btn-sm {
+    @apply px-3 text-xs;
+    min-height: 2rem;
+  }
+
+  .btn-md {
+    @apply px-5 text-base;
+    min-height: 3rem;
+  }
+
+  .btn-lg {
+    @apply px-6 text-base;
+    min-height: 3.5rem;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-content hover:brightness-110;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-content hover:brightness-110;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-content hover:brightness-110;
+  }
+
+  .btn-error {
+    @apply bg-error text-error-content hover:brightness-110;
+  }
+
+  .btn-outline {
+    @apply border-current bg-transparent hover:bg-base-200;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-base-200;
+  }
+
+  .btn-circle {
+    @apply aspect-square rounded-full p-0;
+    min-height: auto;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .btn-disabled {
+    @apply pointer-events-none opacity-50;
+  }
+
+  @media (width >= 1024px) {
+    .btn.lg\:btn-md {
+      min-height: 3rem;
+      padding-inline: 1.25rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-box bg-base-100 text-base-content shadow-md;
+  }
+
+  .card-body {
+    @apply flex flex-col gap-2 p-6;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center rounded-field border border-transparent px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-primary text-primary-content;
+  }
+
+  .badge-secondary {
+    @apply bg-secondary text-secondary-content;
+  }
+
+  .badge-accent {
+    @apply bg-accent text-accent-content;
+  }
+
+  .badge-outline {
+    @apply border-base-300 bg-transparent text-base-content;
+  }
+
+  /* Stats */
+  .stat-title {
+    @apply text-sm text-base-content/70;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold;
+  }
+
+  .stat-desc {
+    @apply text-sm text-base-content/60;
+  }
+
+  /* Hero */
+  .hero {
+    @apply relative grid w-full place-items-center;
+  }
+
+  .hero-content {
+    @apply z-10 flex max-w-7xl flex-col items-center justify-center gap-4 p-4 text-center;
+  }
+
+  /* Navbar */
+  .navbar {
+    @apply flex w-full items-center gap-2 px-4 py-2;
+  }
+
+  .navbar-start {
+    @apply flex flex-1 items-center justify-start;
+  }
+
+  .navbar-center {
+    @apply hidden flex-none items-center justify-center lg:flex;
+  }
+
+  .navbar-end {
+    @apply flex flex-none items-center justify-end;
+  }
+
+  /* Menu & dropdown */
+  .menu {
+    @apply flex flex-col gap-1 p-2;
+  }
+
+  .menu li {
+    @apply list-none;
+  }
+
+  .menu li > a,
+  .menu li > button {
+    @apply flex items-center gap-2 rounded-lg px-3 py-2 transition-colors;
+  }
+
+  .menu-sm {
+    @apply text-sm;
+  }
+
+  .menu-horizontal {
+    @apply flex-row;
+  }
+
+  .dropdown {
+    @apply relative inline-block;
+  }
+
+  .dropdown-content {
+    @apply invisible absolute left-0 top-full z-50 mt-2 min-w-52 opacity-0 transition-all;
+  }
+
+  .dropdown:focus-within .dropdown-content,
+  .dropdown:hover .dropdown-content {
+    @apply visible opacity-100;
+  }
+
+  .rounded-box {
+    border-radius: var(--radius-box);
+  }
+
+  /* Forms */
+  .input,
+  .select,
+  .textarea {
+    @apply w-full rounded-field border border-base-300 bg-base-100 px-3 py-2 text-base text-base-content outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30;
+    min-height: 2.5rem;
+  }
+
+  .textarea {
+    @apply min-h-24 py-3;
+  }
+
+  .input-bordered,
+  .select-bordered,
+  .textarea-bordered {
+    @apply border-base-300;
+  }
+
+  .checkbox {
+    @apply size-5 shrink-0 cursor-pointer appearance-none rounded border-2 border-base-300 bg-base-100 checked:border-primary checked:bg-primary;
+  }
+
+  .checkbox-accent {
+    @apply checked:border-accent checked:bg-accent;
+  }
+
+  .form-control {
+    @apply flex flex-col gap-2;
+  }
+
+  .label-text {
+    @apply text-sm text-base-content/80;
+  }
+
+  /* Avatar */
+  .avatar {
+    @apply inline-flex overflow-hidden rounded-full;
+  }
+
+  .avatar > div {
+    @apply flex size-12 items-center justify-center rounded-full bg-base-300;
+  }
+
+  /* Divider */
+  .divider {
+    @apply my-4 flex h-px w-full items-center bg-base-300;
+  }
+
+  /* Modal (native <dialog>) */
+  .modal {
+    @apply fixed inset-0 z-50 m-auto hidden max-h-none max-w-none items-center justify-center overflow-y-auto overscroll-contain bg-transparent p-4 backdrop:bg-black/50 open:flex;
+  }
+
+  .modal-box {
+    @apply relative w-full max-w-lg rounded-box bg-base-100 p-6 text-base-content shadow-2xl;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 -z-10 cursor-pointer bg-transparent;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply flex items-center gap-3 rounded-box border px-4 py-3 text-sm;
+  }
+
+  .alert-info {
+    @apply border-info/30 bg-info/10 text-info-content;
+  }
+
+  .alert-success {
+    @apply border-success/30 bg-success/10 text-success-content;
+  }
+
+  /* Join (input groups) */
+  .join {
+    @apply inline-flex w-full items-stretch;
+  }
+
+  .join-item {
+    @apply rounded-none first:rounded-l-field last:rounded-r-field;
+  }
+
+  .join-item.btn,
+  .join-item.input {
+    @apply shrink-0;
+  }
+
+  /* Rating & mask stars */
+  .rating {
+    @apply inline-flex;
+  }
+
+  .rating-sm input {
+    @apply size-4;
+  }
+
+  .mask {
+    @apply block appearance-none bg-current;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+  }
+
+  .mask-star-2 {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M12 2l2.9 6.26L22 9.27l-5 4.87L18.2 22 12 18.27 5.8 22 7 14.14l-5-4.87 7.1-1.01L12 2z'/%3E%3C/svg%3E");
+  }
+
+  /* Radio */
+  .radio {
+    @apply size-5 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-base-300 bg-base-100 checked:border-primary;
+    background-image: radial-gradient(circle, var(--color-primary) 40%, transparent 45%);
+    background-size: 0 0;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .radio:checked {
+    background-size: 100% 100%;
+  }
+
+  .radio-primary {
+    @apply checked:border-primary;
+  }
+
+  /* Table */
+  .table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .table :where(th, td) {
+    @apply border-b border-base-300 px-4 py-3;
+  }
+
+  .table-zebra tbody tr:nth-child(even) {
+    @apply bg-base-200/50;
+  }
 }
 
 /* Tipografías según manual de marca FARECOH */
-/* Montserrat Semibold para logotipo */
 .font-logo {
   font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 600; /* semibold */
+  font-weight: 600;
 }
 
-/* Montserrat Medium para nombres */
 .font-name {
   font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 500; /* medium */
+  font-weight: 500;
 }
 
-/* Montserrat Regular para cuerpos de texto */
 .font-body {
   font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 400; /* regular */
+  font-weight: 400;
 }
 
-/* Montserrat Bold para títulos */
 .font-title {
   font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700; /* bold */
+  font-weight: 700;
 }
 
-/* Montserrat base para uso general */
 .font-montserrat {
   font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
